@@ -31,11 +31,13 @@ export function useCesiumViewer(Cesium: typeof import('cesium')): UseCesiumViewe
             baseLayerPicker: false,
             ...options,
         });
+        // instance.camera.constrainedAxis = Cesium.Cartesian3.UNIT_Z;
+        // instance.scene.screenSpaceCameraController.constrainedAxis = Cesium.Cartesian3.UNIT_Z;
         // 添加瓦片坐标信息
-        instance.imageryLayers.addImageryProvider(new Cesium.TileCoordinatesImageryProvider());
+        // instance.imageryLayers.addImageryProvider(new Cesium.TileCoordinatesImageryProvider());
         viewer.value = instance;
         isReady.value = true;
-        return instance;
+        return instance; 
     };
 
     const destroyViewer = (): void => {

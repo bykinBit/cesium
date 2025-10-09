@@ -2,17 +2,13 @@
     <div class="viewer-wrapper">
         <div id="cesium-container"></div>
         <div class="basemap-control">
-            <label class="basemap-control__label" for="basemap-select">��ͼ</label>
-            <select
-                id="basemap-select"
-                class="basemap-control__select"
-                v-model="selectedBasemapId"
-            >
+            <label class="basemap-control__label" for="basemap-select">请选择地图</label>
+            <select id="basemap-select" class="basemap-control__select" v-model="selectedBasemapId">
                 <option v-for="option in basemapOptions" :key="option.id" :value="option.id">
                     {{ option.label }}
                 </option>
             </select>
-            <span v-if="basemapLoading" class="basemap-status">�����С�</span>
+            <span v-if="basemapLoading" class="basemap-status">加载中...</span>
             <span v-else-if="basemapError" class="basemap-status basemap-status--error">{{ basemapError }}</span>
         </div>
     </div>
@@ -24,7 +20,6 @@ import Cesium, { GeoWTFS as GeoWTFSModule, ensureCesiumExt } from '../plugins/ce
 import { useCesiumViewer } from '../hooks/useCesiumViewer'
 import { useBasemapSwitcher } from '../hooks/useBasemapSwitcher'
 import { mapTokens, proxyPrefixes, defaultBasemapId } from '../config/env'
-import { BaiduImageryProvider } from '../services/basemaps/BaiduImageryProvider'
 
 const selectedBasemapId = ref(defaultBasemapId)
 const basemapOptions = ref([])
@@ -45,12 +40,9 @@ const applyBasemap = async (id, params = {}) => {
     if (!basemapSwitcher) {
         return
     }
-
     basemapLoading.value = true
     basemapError.value = ''
-
     const { force = false } = params ?? {}
-
     try {
         await basemapSwitcher.setBasemap(id, { force })
         const viewerInstance = viewer.value
@@ -315,17 +307,37 @@ const syncTiandituExtras = (viewerInstance, basemapId) => {
 onMounted(async () => {
     ensureCesiumExt()
     const viewerInstance = await initViewer('cesium-container')
-
-    viewerInstance.imageryLayers.addImageryProvider(
-        new BaiduImageryProvider({
-            Cesium,
-            url: 'https://maponline0.bdimg.com/tile/?qt=vtile&x={x}&y={y}&z={z}&styles=pl&scaler=1&udt=20250928',
-            minimumLevel: 3,
-            maximumLevel: 19,
-            zoomOffset: 0,
-        }),
-    )
-
+    //腾讯地图
+    // const tencentImageryProvider = new Cesium.UrlTemplateImageryProvider({
+    //     // 影像图 
+    //     url: "https://p2.map.gtimg.com/sateTiles/{z}/{sx}/{sy}/{x}_{reverseY}.jpg?version=400",
+    //     customTags: {
+    //         sx: function (imageryProvider, x, y, level) { return x >> 4; },
+    //         sy: function (imageryProvider, x, y, level) { return ((1 << level) - y) >> 4 }
+    //     }
+    // });
+    //arcgis
+    //     const arcGIsWebMapTile = new Cesium.WebMapTileServiceImageryProvider({
+    //     url : 'https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/WMTS',
+    //     layer: 'World_Imagery',
+    //     style: 'default',
+    //     format: 'image/jpeg',
+    //     tileMatrixSetID: 'GoogleMapsCompatible',
+    //     maximumLevel: 19,
+    //     credit: new Cesium.Credit('© Esri', 'https://www.esri.com/')
+    // });
+    //osm
+    // const osm = new Cesium.OpenStreetMapImageryProvider({
+    //     url : 'https://a.tile.openstreetmap.org/'
+    // });
+    //高德地图
+    const gaodeImageryProvider = new Cesium.UrlTemplateImageryProvider({
+        url: 'https://webst02.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
+        maximumLevel: 18,
+        minimumLevel: 1,
+        credit: 'Amap'
+    });
+    viewerInstance.imageryLayers.addImageryProvider(gaodeImageryProvider)
     return
 
     if (viewerInstance._cesiumWidget?._creditContainer) {
@@ -450,9 +462,3 @@ onBeforeUnmount(() => {
     display: none;
 }
 </style>
-
-
-
-
-
-
