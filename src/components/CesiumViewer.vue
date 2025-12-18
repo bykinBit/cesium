@@ -2,17 +2,13 @@
     <div class="viewer-wrapper">
         <div id="cesium-container"></div>
         <div class="basemap-control">
-            <label class="basemap-control__label" for="basemap-select">µ×Í¼</label>
-            <select
-                id="basemap-select"
-                class="basemap-control__select"
-                v-model="selectedBasemapId"
-            >
+            <label class="basemap-control__label" for="basemap-select">ï¿½ï¿½Í¼</label>
+            <select id="basemap-select" class="basemap-control__select" v-model="selectedBasemapId">
                 <option v-for="option in basemapOptions" :key="option.id" :value="option.id">
                     {{ option.label }}
                 </option>
             </select>
-            <span v-if="basemapLoading" class="basemap-status">¼ÓÔØÖÐ¡­</span>
+            <span v-if="basemapLoading" class="basemap-status">ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡ï¿½</span>
             <span v-else-if="basemapError" class="basemap-status basemap-status--error">{{ basemapError }}</span>
         </div>
     </div>
@@ -43,12 +39,9 @@ const applyBasemap = async (id, params = {}) => {
     if (!basemapSwitcher) {
         return
     }
-
     basemapLoading.value = true
     basemapError.value = ''
-
     const { force = false } = params ?? {}
-
     try {
         await basemapSwitcher.setBasemap(id, { force })
         const viewerInstance = viewer.value
@@ -62,17 +55,13 @@ const applyBasemap = async (id, params = {}) => {
         basemapLoading.value = false
     }
 }
-
 const initializeGeoWTFS = (viewerInstance) => {
     const GeoWTFSCtor = GeoWTFSModule ?? Cesium.GeoWTFS ?? window.GeoWTFS ?? null
-
     if (!GeoWTFSCtor) {
         console.warn('GeoWTFS plugin is unavailable, Tianditu label layer will be skipped.')
         return null
     }
-
     const subdomains = ['0', '1', '2', '3', '4', '5', '6', '7']
-
     const wtfs = new GeoWTFSCtor({
         viewer: viewerInstance,
         subdomains,
@@ -425,9 +414,3 @@ onBeforeUnmount(() => {
     display: none;
 }
 </style>
-
-
-
-
-
-
