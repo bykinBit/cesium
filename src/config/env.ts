@@ -7,6 +7,7 @@ export const mapTokens = {
     gaodeKey: import.meta.env.VITE_GAODE_KEY ?? '',
     tencentKey: import.meta.env.VITE_TENCENT_KEY ?? '',
     baiduAk: import.meta.env.VITE_BAIDU_AK ?? '',
+    cesiumToken: import.meta.env.VITE_CESIUM_TOKEN ?? '',
 };
 
 export const proxyPrefixes = {

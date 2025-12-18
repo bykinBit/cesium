@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+public/models/*
+public/3Dtileset/*
+tmp
 *.local
 
 # Editor directories and files

@@ -145,7 +145,7 @@ const basemapEntries: Array<{ option: BasemapOption; hook: BasemapHook }> = [
             [
                 { id: 'baidu-satellite', create: (ctx) => createBaiduImagery(ctx) },
             ],
-            async ({ Cesium }) => new Cesium.EllipsoidTerrainProvider(),
+            async ({ Cesium }) => Cesium.createWorldTerrainAsync(),
         ),
     },
 ];

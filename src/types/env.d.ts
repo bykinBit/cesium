@@ -11,6 +11,7 @@ interface ImportMetaEnv {
     readonly VITE_PROXY_TENCENT?: string;
     readonly VITE_PROXY_BAIDU?: string;
     readonly VITE_DEFAULT_BASEMAP?: string;
+    readonly VITE_CESIUM_TOKEN?: string;
 }
 
 interface ImportMeta {
